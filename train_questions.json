@@ -1,0 +1,7 @@
+[
+  { "query": "Python 中怎样存放一组有顺序的数据", "term_id": "list" },
+  { "query": "代码怎么重复执行多次", "term_id": "loop" },
+  { "query": "怎样把一段逻辑封装成可重复调用的代码", "term_id": "function" },
+  { "query": "怎样查看项目文件的修改历史", "term_id": "git" },
+  { "query": "HTML 怎样引入外部 JavaScript", "term_id": "src" }
+]

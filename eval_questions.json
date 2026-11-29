@@ -1,0 +1,7 @@
+[
+  { "query": "怎样一次保存多个值", "expected_id": "list" },
+  { "query": "怎么让一段代码重复执行", "expected_id": "loop" },
+  { "query": "怎样把常用逻辑封装起来", "expected_id": "function" },
+  { "query": "什么工具可以记录代码历史", "expected_id": "git" },
+  { "query": "网页如何加载外部 JavaScript", "expected_id": "src" }
+]

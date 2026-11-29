@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>姿势不对</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<h2>码问</h2>
+	<p>从一个不确定的编程词开始查。</p>
+
+	<input id="questionInput" placeholder = "可支持关键词：列表、循环、函数、git、src">
+	<button
+			id="searchButton"
+			onclick="searchQuestion()">
+			查询
+	</button>
+
+	<h3 id="termText"></h3>
+	<p id="resultText">结果会显示在这里</p>
+	<pre id="exampleText"></pre>
+
+	<script>
+		//查询功能：抓取输入框的数据，并发送给后端，返回结果
+		async function searchQuestion() {
+
+			//清空上一次的显示
+			const termText = document.getElementById("termText")
+			termText.textContent = ""
+			const exampleText = document.getElementById("exampleText")
+			exampleText.textContent = ""
+
+			const question = document
+					.getElementById('questionInput')
+					.value			//读取输入内容
+					.trim()			//删除输入内容开头和结尾的空格
+					.toLowerCase();	//把英文大写字母转换成小写
+
+			//守卫条件
+			if (question === "") {
+				document.getElementById("resultText").textContent = "请输入一个关键词。"
+				return;
+			}
+
+			//加载状态
+			const searchButton = document.getElementById("searchButton");
+			searchButton.disabled = true;
+			document.getElementById("resultText").textContent = "查询中……";
+
+			//后端调用主函数（try...catch...finally)
+			try{
+				const response = await fetch(
+						`http://127.0.0.1:8765/api/search?keyword=${encodeURIComponent(question)}`
+				)
+
+				//报错检查
+				if(!response.ok) {
+					throw new Error(`HTTP ${response.status}`)
+				}
+
+				const data = await response.json()
+				document.getElementById("resultText").textContent = data.answer;
+
+				if(data.term)
+					termText.textContent = data.term;
+
+				if(data.example)
+					exampleText.textContent = data.example;
+
+			} catch (error) {
+				document.getElementById("resultText").textContent = "查询失败，请稍后再试！"
+				console.error(error);
+			} finally {
+				//加载状态 的后续：释放搜索按键的交互权
+				searchButton.disabled = false;
+			}
+		}
+
+		//事件监听器：按下 回车 调用查询功能
+		document.getElementById("questionInput").addEventListener("keydown",function (event) {
+			if (event.key === "Enter"){
+				searchQuestion();
+			}
+		})
+
+	</script>
+</body>
+</html>

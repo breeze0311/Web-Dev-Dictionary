@@ -1,0 +1,68 @@
+[
+  {
+    "id": "list",
+    "term": "列表",
+    "aliases": ["数组","list"],
+    "answer": "列表是一种按顺序保存多个值的结构。",
+    "example": "number = [1,2,3]",
+    "related": [],
+    "search_phrases": [
+      "多个值怎么保存",
+      "一组数据怎么存",
+      "有顺序的数据"
+      ]
+  },
+  {
+    "id": "loop",
+    "term": "循环",
+    "aliases":  ["for循环", "while循环", "loop"],
+    "answer": "循环用于重复执行一段代码。",
+    "example": "for i in range(3): print(i)",
+    "related": [],
+    "search_phrases": [
+      "代码重复执行",
+      "代码跑很多次",
+      "重复运行"
+    ]
+  },
+  {
+    "id": "function",
+    "term": "函数",
+    "aliases": ["方法", "function"],
+    "answer": "函数把一段可重复使用的代码封装起来。",
+    "example": "def greet(): return 'hello'",
+    "related": [],
+    "search_phrases": [
+      "把代码封装起来",
+      "重复使用一段代码",
+      "怎么定义函数"
+    ]
+  },
+  {
+    "id": "git",
+    "term": "git",
+    "aliases": ["版本控制", "版本管理"],
+    "answer": "Git 是用于记录代码版本变化的工具。",
+    "example": "git status",
+    "related": [],
+    "search_phrases": [
+      "代码修改历史",
+      "记录代码历史",
+      "代码版本管理",
+      "怎么回退代码"
+    ]
+  },
+  {
+    "id": "src",
+    "term": "src",
+    "aliases": ["源文件", "脚本地址"],
+    "answer": "src 是 HTML 标签的属性，用来告诉浏览器外部脚本文件的位置。",
+    "example": "<script src='app.js'></script>",
+    "related": [],
+    "search_phrases": [
+      "引入外部脚本",
+      "网页加载JS",
+      "script文件地址"
+    ]
+  }
+]

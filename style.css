@@ -1,0 +1,93 @@
+body{
+    max-width: 720px;   /* 页面最大宽度 720 像素 */
+    margin: 64px auto;  /* 上下留出 64 像素，左右自动计算 */
+    padding:0 24px;     /* 上下没有额外内边距，左右各留 24 像素 */
+    background: #1e2425;
+    color: #f6f9ce;
+    }
+
+input,button {
+    box-sizing: border-box;
+    font: inherit;
+}
+
+input {
+    width: 100%;              /*宽度*/
+    max-width: 420px;           /*最大宽度*/
+    padding: 12px 14px;         /*内边距*/
+    border:1px solid #52645e;   /*边框宽度; 边框样式：实线; 颜色*/
+    border-radius: 8px;         /*边框的圆角半径*/
+    background: #28312e;
+    color: #f6f9ce;
+}
+
+button {
+    margin-top: 10px;/* 元素上方留 10px 空白，和上面的东西拉开距离 */
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #8fd3b1;
+    color: #14201b;
+    cursor: pointer;        /* 鼠标移上去变成"小手" */
+}
+input:focus,
+button:focus-visible {
+    outline: 1px solid #d9fad9;
+    outline-offset: 1px;
+}
+button:hover {
+    background: #a9e3c5;
+}
+
+button:disabled {
+	background: #52645e;
+	color: #d5ddd9;
+	cursor: wait;
+}
+
+#termText {
+    margin: 45px 0 8px;
+    color: #a9e3c5;
+    font-size: 22px;
+}
+
+#resultText {
+    margin-top: 20px;
+    padding-left: 14px;
+    border-left: 3px solid #8fd3b1;
+    line-height: 1.6;
+}
+
+#exampleText {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border: 1px solid #52645e;
+    border-radius: 8px;
+    background: #424e48;
+    color: #c7f0d9;
+    overflow-x: auto;
+}
+
+#exampleText:empty {
+    display: none;
+}
+
+@media (max-width: 520px) {
+    body {
+        margin: 32px auto;
+        padding: 0 16px;
+    }
+
+    input {
+        max-width: 520px;
+        min-height: 60px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    #termText {
+        margin-top: 32px;
+    }
+}
